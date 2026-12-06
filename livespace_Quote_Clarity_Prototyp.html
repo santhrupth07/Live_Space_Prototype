@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quote Clarity – Livspace PM case prototype</title>
+<style>
+:root{--bg:#f5f2ee;--cd:#fff;--tx:#1f1a17;--mu:#6d645d;--ln:#e4ddd5;--ac:#1f1a17;--lk:#25744f;--fx:#9a6410;--ch:#b53a23;--lkb:#e1f1e8;--fxb:#faeed6;--chb:#fae3de;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16120f;--cd:#221c18;--tx:#f3ede7;--mu:#a69b92;--ln:#3a312b;--ac:#f3ede7;--lk:#58c08e;--fx:#e3a94a;--ch:#ef7a63;--lkb:#173326;--fxb:#3a2b10;--chb:#3d1c15}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#16120f;--cd:#221c18;--tx:#f3ede7;--mu:#a69b92;--ln:#3a312b;--ac:#f3ede7;--lk:#58c08e;--fx:#e3a94a;--ch:#ef7a63;--lkb:#173326;--fxb:#3a2b10;--chb:#3d1c15}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:430px;margin:0 auto;padding:14px 14px 40px}
+.brand{font-weight:700;letter-spacing:.18em;font-size:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.brand i{font-style:normal;font-weight:500;letter-spacing:0;color:var(--mu);font-size:11px}
+.st{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.st a{flex:1;white-space:nowrap;text-align:center;font-size:11.5px;padding:7px 8px;border-radius:99px;border:1px solid var(--ln);color:var(--mu);text-decoration:none}
+.st a.on{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+.cd{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+h1{font-size:21px;line-height:1.25;margin:0 0 6px}h2{font-size:16px;margin:0 0 8px}p{margin:0 0 8px}
+.mu{color:var(--mu);font-size:13px}.big{font-size:30px;font-weight:700;letter-spacing:-.5px}
+.btn{display:block;width:100%;text-align:center;background:var(--ac);color:var(--bg);border:0;border-radius:11px;padding:13px;font:600 15px inherit;text-decoration:none;cursor:pointer;margin-top:8px;font-family:inherit}
+.btn.o{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:10px 0 8px}
+.bar b{display:block}.lg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:1px}
+.lock{background:var(--lkb);color:var(--lk)}.flex{background:var(--fxb);color:var(--fx)}.chg{background:var(--chb);color:var(--ch)}
+.rng{display:flex;justify-content:space-between;border-top:1px dashed var(--ln);padding-top:8px;margin-top:8px;font-size:13px}
+.row{border-top:1px solid var(--ln)}.row:first-child{border-top:0}
+.row>button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;gap:10px;padding:11px 0;cursor:pointer}
+.row .pn{padding:0 0 12px;font-size:13.5px}.row>button b{white-space:nowrap}
+.opt{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--ln);border-radius:10px;padding:9px 11px;margin-top:6px;cursor:pointer;font-size:13.5px}
+.opt.on{border-color:var(--tx);background:var(--bg);font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:99px;padding:6px 12px;font:13px inherit;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.hm{display:flex;justify-content:space-between;gap:10px}.up{color:var(--ch);font-weight:700}.ok{color:var(--lk);font-weight:700}
+.wa{background:var(--lkb);border-radius:14px 14px 14px 4px;padding:12px;margin-bottom:12px}
+.q{border-left:3px solid var(--ln);padding-left:10px;margin:8px 0;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ac);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:13px;max-width:90%;text-align:center}
+</style></head><body><main id="app"></main>
+<script>
+const L=[
+{id:"k",n:"Modular kitchen (cabinets and shutters)",p:240000,t:"flex",why:"You choose the material grade. The price moves only if you change this choice.",o:[["BWP plywood + laminate (in your quote)",0],["BWP plywood + acrylic",28000],["HDHMR + laminate",-22000]]},
+{id:"h",n:"Countertop and hardware",p:62000,t:"lock",why:"Brand and spec are written into the quote. They stay the same in the final bill."},
+{id:"w",n:"Wardrobes (2)",p:170000,t:"flex",why:"You choose the finish. The price moves only if you change this choice.",o:[["Laminate (in your quote)",0],["Acrylic finish",36000],["Matt laminate",-14000]]},
+{id:"t",n:"TV unit",p:55000,t:"lock",why:"Size, material and hardware are fixed in the quote."},
+{id:"c",n:"Partial false ceiling",p:53000,t:"chg",why:"Depends on the site. Wiring routes and ceiling height are confirmed at the detailed measurement visit. In similar homes this line moved by 0 to 20%.",r:.2}];
+const AD=[["Electrical and plumbing rework",15000,30000],["Extra light fixtures",10000,25000],["Painting after the work",0,45000]];
+const H=[["Whitefield",2,560000,612000,"Customer added 2 electrical points and a finish upgrade"],["Whitefield",2,610000,628000,"Site wiring changed the ceiling work"],["Whitefield",2,545000,545000,"No change in scope"],["Whitefield",3,820000,905000,"Customer added a study unit"],["Indiranagar",3,940000,1010000,"Customer upgraded kitchen finish"],["Indiranagar",3,880000,901000,"Site conditions, old wiring"],["Electronic City",2,600000,641000,"Customer added a loft"],["Electronic City",2,575000,575000,"No change in scope"]];
+const R=[["quote","Quote"],["lines","Breakdown"],["homes","Similar homes"],["decide","Decide"]];
+const T={lock:"Locked",flex:"Flexible",chg:"Can change"};
+const f=n=>"₹"+(n/1e5).toFixed(2)+" L",k=n=>(n>0?"+":n<0?"−":"")+"₹"+Math.abs(n/1000)+"k";
+let S={k:0,w:0,open:null,area:"Whitefield"};
+function calc(){let b=0,g={lock:0,flex:0,chg:0};L.forEach(x=>{const p=x.p+(x.o?x.o[S[x.id]][1]:0);b+=p;g[x.t]+=p});const cm=L.filter(x=>x.r).reduce((a,x)=>a+x.p*x.r,0);return{b,g,hi:b+cm,top:b+cm+AD.reduce((a,x)=>a+x[2],0)}}
+function med(a){a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function toast(m){const e=document.createElement("div");e.className="toast";e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+const V={
+quote(){return `<div class="wa"><div class="mu">WhatsApp · Livspace (sample)</div><p>Hi Asha, your first quote is ready: 2BHK, Whitefield, <b>₹5.80 L</b>. Open it to see what is locked, what you choose, and what can still change.</p><a class="btn" href="#lines">Open my quote</a></div>
+<div class="cd"><h2>Why this page exists</h2><p class="mu">After a quote, people stall on one question: what can still go up after I pay the booking amount? This page answers it line by line, with real examples from nearby homes. It changes no price and no policy.</p></div>`},
+lines(){const c=calc(),w=x=>(x/c.b*100).toFixed(1)+"%";
+let h=`<div class="cd"><div class="mu">Your quote, as chosen</div><div class="big">${f(c.b)}</div>
+<div class="bar"><b style="width:${w(c.g.lock)};background:var(--lk)"></b><b style="width:${w(c.g.flex)};background:var(--fx)"></b><b style="width:${w(c.g.chg)};background:var(--ch)"></b></div>
+<div class="lg"><span class="tag lock" style="margin:0">Locked ${f(c.g.lock)}</span><span class="tag flex" style="margin:0">You choose ${f(c.g.flex)}</span><span class="tag chg" style="margin:0">Can change ${f(c.g.chg)}</span></div>
+<div class="rng"><span>Final range, same scope</span><b>${f(c.b)} to ${f(c.hi)}</b></div>
+<div class="rng" style="border:0;padding-top:0;margin-top:4px"><span>If you add the usual extras</span><b>up to ${f(c.top)}</b></div></div>
+<div class="cd"><h2>Tap a line to see why</h2>`;
+L.forEach(x=>{const o=S.open==x.id,p=x.p+(x.o?x.o[S[x.id]][1]:0);
+h+=`<div class="row"><button data-o="${x.id}"><span>${x.n}<span class="tag ${x.t}">${T[x.t]}</span></span><b>${f(p)}</b></button>`;
+if(o){h+=`<div class="pn"><p class="mu">${x.why}</p>`;if(x.o)x.o.forEach((q,i)=>h+=`<div class="opt ${S[x.id]==i?"on":""}" data-s="${x.id}:${i}"><span>${q[0]}</span><span>${q[1]?k(q[1]):"—"}</span></div>`);h+=`</div>`}h+=`</div>`});
+h+=`</div><div class="cd"><h2>Not in this quote</h2><p class="mu">Extras customers in similar homes often added later.</p>`;
+AD.forEach(a=>h+=`<div class="hm" style="padding:6px 0;border-top:1px solid var(--ln)"><span>${a[0]}</span><b>${a[1]?k(a[1]).slice(1)+" to ":"0 to "}${k(a[2]).slice(1)}</b></div>`);
+return h+`</div><a class="btn" href="#homes">See similar homes: quote vs final</a>`},
+homes(){const A=["Whitefield","Indiranagar","Electronic City"],hs=H.filter(x=>x[0]==S.area),v=hs.map(x=>(x[3]-x[2])/x[2]*100),m=med(v),w5=v.filter(x=>x<=5).length;
+let h=`<div class="chips">${A.map(a=>`<button class="chip ${a==S.area?"on":""}" data-a="${a}">${a}</button>`).join("")}</div>
+<div class="cd"><h2>${S.area}: first quote vs final bill</h2><div class="hm"><div><div class="big">${m.toFixed(1)}%</div><div class="mu">median change</div></div><div><div class="big">${w5} of ${hs.length}</div><div class="mu">within 5% of quote</div></div></div></div>`;
+hs.forEach((x,i)=>{h+=`<div class="cd"><div class="hm"><b>${x[1]}BHK, ${x[0]}</b><b class="${v[i]>5?"up":"ok"}">${v[i]>0?"+":""}${v[i].toFixed(1)}%</b></div><div class="hm mu"><span>Quote ${f(x[2])}</span><span>Final ${f(x[3])}</span></div><p class="mu" style="margin:6px 0 0">Why: ${x[4]}</p></div>`});
+return h+`<p class="mu">Sample data for this prototype. In the live product these come from completed Livspace projects, anonymised, grouped by area and size.</p><a class="btn" href="#decide">Continue</a>`},
+decide(){const c=calc();return `<div class="cd"><h2>Where you stand</h2><div class="hm"><span>Quote as chosen</span><b>${f(c.b)}</b></div><div class="hm"><span>Final range, same scope</span><b>${f(c.b)} to ${f(c.hi)}</b></div></div>
+<div class="cd"><h2>Questions worth asking your designer</h2><div class="q">Can you confirm the ceiling work after the detailed measurement visit, and by when?</div><div class="q">If I keep the kitchen and wardrobe finishes as quoted, is anything else likely to change?</div><div class="q">Which of the usual extras apply to my flat?</div>
+<button class="btn o" data-t="Sent to your designer (prototype)">Send these to my designer</button></div>
+<button class="btn o" data-t="Link copied for your family (prototype)">Share this page with family</button>
+<button class="btn" data-t="Prototype ends here. Booking opens the existing flow.">Book with this quote</button>`}};
+function render(){const r=(location.hash||"#quote").slice(1),v=V[r]?r:"quote";
+document.getElementById("app").innerHTML=`<div class="brand">LIVSPACE<i>Prototype · sample data</i></div><div class="st">${R.map((x,i)=>`<a href="#${x[0]}" class="${x[0]==v?"on":""}">${i+1}. ${x[1]}</a>`).join("")}</div>`+V[v]()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-o],[data-s],[data-a],[data-t]");if(!t)return;const d=t.dataset;
+if(d.o)S.open=S.open==d.o?null:d.o;else if(d.s){const[a,b]=d.s.split(":");S[a]=+b}else if(d.a)S.area=d.a;else if(d.t){toast(d.t);return}
+render()});
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});render();
+</script></body></html>
